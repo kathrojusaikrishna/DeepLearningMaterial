@@ -1,0 +1,63 @@
+Machine learning and Deep learning are the subsets of the Artificial Intelligence.
+
+Deep learning uses the NEURAL NETWORK concepts to learn patterns from the data.
+
+MACHINE LEARNING
+-> Learns the patterns from the data and make decisions or predictions.
+-> Works on small to medium datasets
+-> Model complexity is low
+-> Takes less time to train 
+
+DEEP LEARNING
+-> uses neural networks to learn patterns from the data
+-> Works on the large datasets
+-> Model complexity is high
+-> Usually takes long time to train the data
+
+Types of Neural networks
+
+1. Feedforward neural networks - 
+   
+    Simplest form of the Artificial Neural networks. The data flows in one direction, i.e from input layer to the hidden layer
+    and from hidden layer to the output layers.
+
+
+2. Convolutional Neural Networks - 
+
+    They are specialized in processing the grid like data. Used mainly for image and video processing.
+
+
+3. Recurrent Neural Networks - 
+ 
+    They can able to process the sequential data. RNNs have loops to retain the information over time
+
+    variants - 
+        
+        a. Long Short Term Memory (LSTMs)
+        b. Gated Recurrent Unit (GRUs)
+
+
+4. Generative Adversarial networks -
+    
+    The neural network consists of two pars - one is Generator and the second one is Discriminator. They are widely used for
+    image generation and data augmentation
+
+
+5. Autoencoders -
+
+    They are the unsupervised networks that learns efficient data encodings.
+    They first encode the data and later reconstruct it. useful for dimensionality reduction and anamoly detection.
+
+
+6. Transformers - 
+
+    It has revolutionized NLP with self - attention mechanism (weigh importance of every other tokens with same input data).
+    Performs tasks like text generation , translation , sentimental analysis.
+
+
+
+APPLICATIONS - 
+
+1. NLP
+2. Reinforment learning
+3. Computer vision
