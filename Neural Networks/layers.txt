@@ -1,0 +1,77 @@
+Layers in ANN-
+
+1. Input layer-
+where the data is taken as the input,
+does not perform the calculations.
+
+2. Hidden Layers-
+The intermediate layers between the input and output layers.
+Perform the main computations of the work.
+complexity depends on the number of hidden layers
+apply activation functions to the results
+
+3. Output layer-
+It is the final layer in ANN, produces the models prediction.
+uses different activation functions based on the task.
+
+===========================================================
+
+Types of hidden layers -
+
+1. Dense (Fully connected) Layer-
+This is common type of hidden layer, in which every neuron is connected with every other previous neuron.
+appplies activation functions like ReLu, Sigmoid, tanH..
+
+===========================================================
+
+2. Convolutional layer-
+This type of hidden layer is usually used in CNNs to proces the grid like data,
+and find the important features.
+
+applies filters like kernel to the inputs.
+reduces the parameters compared to the dense layer.
+extracts the features like edges, textures and shapes.
+
+===========================================================
+
+3. Recurrent layer-
+This type of layers are used to handle the sequential data by maintaining the information at each step.
+
+Uses the feedback from the past outputs.
+Maintains the internal state across the time steps.
+used in NLP - Speech processing.
+
+
+===========================================================
+
+4. Dropout layer -
+In this layer, we use regularization technique to reduce the overfitting of the model, by deactivating
+some of the neurons..so model can learn robust features.
+
+Helps preventing overfitting.
+each neuron is kept with a probability.
+improves the generalisation of the model
+
+
+===========================================================
+
+6. Pooling layer-
+Pooling layer is used to reduce the spacial dimensions of the data, makes computations faster
+and help in reducing the overfitting problem.
+
+reduce the dimensions.
+makes computations faster.
+reduce the overfitting.
+types- maxPooling and avgPooling
+widely used in CNNs.
+
+===========================================================
+
+7. Batch Normalization layer
+This layer used to normalize the outputs of the previous layers using batch mean and,
+standard deviation to help in training stability.
+
+normalize the outputs.
+speeds up the training.
+reduces the regularization 
+commonly used in deep learning neural networks for better performance.
