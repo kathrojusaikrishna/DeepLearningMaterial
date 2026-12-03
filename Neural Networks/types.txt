@@ -1,0 +1,119 @@
+There are different type of neural networks to solve specific type of problems
+
+types of neural networks
+
+1. Feedforward Neural Networks -
+
+This is a type of neural network where the data flows in one direction without forming cylces.
+
+architecture -
+input layer, hidden , layer
+
+When to use -
+General purpose tasks like classification, regression especially when data is static not sequential
+
+Applications - 
+Used in image and speech recognition, recommendation systems
+
+===========================================================
+
+2. Convolutional Neural network -
+
+This type of neural network is used to process the gird like data such as images and videos.
+
+architecture - 
+Convolutional layers, pooling layers, fully connected layers
+
+when to use -
+when the data is image and videos
+
+Applications -
+Image classification , object detection , medical imaging
+
+
+===========================================================
+
+3. Recurrent neural network - 
+
+This type of neural network is used to process the sequential data with help of results of previous input to hold memory state
+
+architecture - 
+includes the recurrent connections from the previous states
+
+when to use - 
+suitable when the data is sequential such as text, speech or time series data.
+
+Applications -
+Language translation , speech recognition , time series prediction
+
+
+===========================================================
+
+4. Long short term memory -
+
+This is a variant of RNN. which solves the vanishing gradient problem and keeps the large amount of information
+
+Applications -
+whenever there is a use of long memory, we chose LSTM instead of RNN.
+
+when to use -
+when the model is in need of long term dependencies.
+
+===========================================================
+
+5. Gated recurrent unit -
+This is second variant of RNN which also works similar to the LSTM architecture, but uses limited parameters to work.
+
+Applications -
+speech recognition and text monitoring.
+
+when to use -
+when we need LSTM like performance with low computation cost.
+
+===========================================================
+
+6. Generative Adverserial networks -
+This network consists of two seperate models - Generator and discriminator, one creates the synthetic data while the other compares with real data with synthetic data.
+
+architecture -
+Both the models improve in training, generator produces more realistic data while discriminator becoming better as detector.
+
+Applications -
+data generation, data augentation, unsupervised learning.
+
+when to use -
+suitable to create the synthetic data.
+
+===========================================================
+
+7. Auto encoders -
+auto encoders are the Feedforward neural networks that efficiently learn the representations by encoding the 
+input data , later reconstructing from the latent space.
+
+functionality -
+dimensionality reduction, noise removal, feature extraction
+
+when to use-
+suitable for unsupervised data for denoising , data compression.
+
+types-
+a. undercomplete
+b. overcomplete
+c. variational auto encoders.
+
+===========================================================
+
+8. Transformers -
+Deep learning neural network that process the sequential data in parallel using self-attention mechanism,
+rather than tokenising data one by one in RNN.
+
+features -
+high performance in handling the Language tasks, text generation and summarization.
+
+Applications -
+widely used in NLP, audio and video tasks.
+
+when to use -
+used in NLP tasks like text generation, summarization.
+
+===========================================================
