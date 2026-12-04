@@ -1,0 +1,130 @@
+BACKPROPAGATION IN NEURAL NETWORKS
+
+1.  What is Backpropagation? Backpropagation is an algorithm used to
+    train neural networks. It calculates how much each weight and bias
+    contributes to the prediction error. It does this by propagating
+    gradients from the output layer back toward the input layer using
+    the chain rule of calculus.
+
+Backpropagation calculates gradients; an optimizer such as Gradient
+Descent or Adam uses those gradients to update the parameters.
+
+2.  Why is Backpropagation Needed? A neural network contains many
+    weights and biases. To improve its predictions, the network must
+    determine how to change these parameters to reduce the loss.
+    Backpropagation efficiently computes the required derivatives.
+
+3.  Main Steps in Training
+
+Step 1 - Forward Propagation Input data moves through the network. Each
+layer calculates: z = W*a_previous + b a = activation(z)
+
+The final layer produces the prediction.
+
+Step 2 - Loss Calculation The loss function measures the difference
+between the prediction and the actual target.
+
+Examples: - Mean Squared Error (MSE): Commonly used for regression. -
+Binary Cross-Entropy: Commonly used for binary classification. -
+Categorical Cross-Entropy: Commonly used for multi-class classification.
+
+Step 3 - Backward Propagation The network calculates gradients of the
+loss with respect to each parameter. The chain rule is applied layer by
+layer, starting at the output and moving backward.
+
+Step 4 - Parameter Update An optimizer updates weights and biases to
+reduce the loss.
+
+A basic gradient-descent update is: W_new = W_old - learning_rate *
+dL/dW b_new = b_old - learning_rate * dL/db
+
+Here: - L is the loss. - dL/dW is the gradient of loss with respect to
+weights. - dL/db is the gradient of loss with respect to biases. -
+learning_rate controls the update size.
+
+4.  Intuition Imagine a network predicts 0.8 when the correct target is
+    1.0. The loss measures the error. Backpropagation works backward to
+    determine which parameters influenced that error and by how much.
+    The optimizer then adjusts those parameters so that future
+    predictions are more accurate.
+
+5.  The Chain Rule For a simple sequence of operations, if: y = f(u) and
+    u = g(x)
+
+then: dy/dx = (dy/du) * (du/dx)
+
+Neural networks contain many connected operations. Backpropagation
+repeatedly applies this rule to calculate gradients through all layers.
+
+6.  Simple Mathematical View For one neuron: z = w*x + b a =
+    activation(z) L = loss(a, y)
+
+The gradient for the weight is: dL/dw = (dL/da) * (da/dz) * (dz/dw)
+
+Since dz/dw = x: dL/dw = (dL/da) * (da/dz) * x
+
+The gradient for the bias is: dL/db = (dL/da) * (da/dz)
+
+For a network with multiple layers, the chain rule extends this
+calculation backward through each layer.
+
+7.  Backpropagation Pseudocode
+
+initialize weights and biases
+
+for each epoch: for each batch of training data: predictions =
+forward_propagation(inputs) loss = calculate_loss(predictions, targets)
+gradients = backpropagation(loss) update weights and biases using
+optimizer
+
+8.  TensorFlow/Keras Example
+
+import tensorflow as tf from tensorflow.keras import Sequential from
+tensorflow.keras.layers import Dense
+
+model = Sequential([ Dense(8, activation=“relu”, input_shape=(4,)),
+Dense(1, activation=“sigmoid”)])
+
+model.compile( optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+loss=“binary_crossentropy”, metrics=[“accuracy”] )
+
+model.fit(X_train, y_train, epochs=10, batch_size=32)
+
+During model.fit(), Keras performs forward propagation, computes the
+loss, calculates gradients through automatic
+differentiation/backpropagation, and applies optimizer updates.
+
+9.  Important Concepts
+
+-   Gradient: Indicates how the loss changes when a parameter changes.
+-   Learning rate: Determines how large each update is.
+-   Gradient Descent: Optimization method that updates parameters using
+    gradients.
+-   Chain Rule: Mathematical rule used to calculate gradients through
+    composed functions.
+-   Vanishing gradients: Gradients become very small as they move
+    backward, slowing learning in earlier layers.
+-   Exploding gradients: Gradients become excessively large, causing
+    unstable updates.
+
+10. Backpropagation vs. Gradient Descent
+
+-   Backpropagation computes gradients of the loss with respect to
+    network parameters.
+-   Gradient Descent uses those gradients to update parameters. They
+    work together, but they are not the same operation.
+
+11. Common Optimizers
+
+-   SGD: Updates parameters using gradients, often with momentum.
+-   Adam: Adapts learning rates for individual parameters and is widely
+    used.
+-   RMSprop: Uses a moving average of squared gradients to adapt
+    updates.
+
+12. Key Takeaway The typical neural-network training loop is: Forward
+    propagation -> Loss calculation -> Backpropagation -> Optimizer
+    update
+
+This process repeats until the model learns parameters that minimize the
+loss on the training data.

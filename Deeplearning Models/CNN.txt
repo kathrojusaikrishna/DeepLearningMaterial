@@ -1,0 +1,62 @@
+CONVOLUTIONAL NEURAL NETWORKS (CNNs)
+
+1. What is a CNN?
+A Convolutional Neural Network (CNN) is a deep learning model mainly used to process grid-like data such as images. It automatically learns visual features, from simple edges and textures to complex shapes and objects.
+
+2. Key Components
+- Convolutional Layer: Applies filters (kernels) to an image to extract features such as edges, textures and patterns. The result is called a feature map.
+- Pooling Layer: Reduces the spatial size of feature maps and computation. Max pooling selects the largest value from each small region.
+- Activation Function: Adds non-linearity so the network can learn complex patterns. ReLU is commonly used.
+- Fully Connected Layer: Uses the extracted features to make the final prediction.
+
+3. How a CNN Works
+1. Input: An image is resized and preprocessed.
+2. Convolution: Filters detect useful features and produce feature maps.
+3. Pooling: Feature maps are downsampled.
+4. Classification: Fully connected layers use the learned features.
+5. Output: The model predicts a class, such as cat or dog.
+
+Typical flow:
+Input Image -> Convolution + ReLU -> Pooling -> Fully Connected Layer -> Output
+
+4. Training a CNN
+CNNs are commonly trained using labeled images:
+- Forward propagation: The image passes through the network to produce a prediction.
+- Loss calculation: Measures the difference between the prediction and the correct label.
+- Backpropagation: Calculates gradients of the loss with respect to the network parameters.
+- Optimization: An optimizer such as SGD or Adam updates the weights to reduce the loss.
+
+5. Evaluation Metrics
+- Accuracy: Proportion of all predictions that are correct.
+- Precision: Of the samples predicted as a class, how many actually belong to it.
+- Recall: Of the actual samples in a class, how many the model correctly identifies.
+- F1 Score: Harmonic mean of precision and recall; useful when classes are imbalanced.
+
+6. Popular CNN Architectures
+- LeNet: An early CNN designed for handwritten digit recognition.
+- AlexNet: A deep CNN that achieved a major breakthrough in ImageNet classification in 2012.
+- VGG: Uses repeated small 3x3 convolution filters; popular versions include VGG-16 and VGG-19.
+- GoogLeNet (Inception): Uses parallel filters of different sizes to capture features at multiple scales.
+- ResNet: Uses skip connections, helping very deep networks train effectively.
+
+7. Applications
+- Image classification: Identifying objects or categories in images.
+- Object detection: Finding and locating objects in an image.
+- Image segmentation: Assigning labels to individual pixels or regions.
+- Video analysis: Tracking objects and recognizing activities.
+- Medical imaging: Supporting analysis of X-rays, scans and other images.
+
+8. Advantages
+- Automatically learns useful image features.
+- Can achieve high accuracy in computer vision tasks.
+- Convolution and shared filters reduce parameters compared with fully connected image networks.
+- Can be adapted to many image and video tasks.
+
+9. Disadvantages
+- Training can require substantial computing power, especially for large models.
+- Often benefits from large labeled datasets.
+- Architecture design and tuning can be challenging.
+- Predictions can be difficult to interpret.
+
+KEY TAKEAWAY
+CNNs learn spatial features from images using convolutional filters. Pooling reduces feature-map size, and later layers use the extracted features to make predictions.
