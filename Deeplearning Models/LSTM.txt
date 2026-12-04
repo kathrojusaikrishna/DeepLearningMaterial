@@ -1,0 +1,67 @@
+LONG SHORT-TERM MEMORY (LSTM)
+
+1. What is LSTM?
+Long Short-Term Memory (LSTM) is a type of Recurrent Neural Network (RNN) designed to learn long-term dependencies in sequential data. It uses a memory cell and gates to decide what information to forget, store and output.
+
+Common uses include language translation, speech recognition and time-series forecasting.
+
+2. Why is LSTM Needed?
+Traditional RNNs can struggle to learn relationships across long sequences because of:
+- Vanishing gradients: Gradients become very small during training, making earlier information difficult to learn.
+- Exploding gradients: Gradients become too large, causing unstable weight updates.
+
+LSTMs help address these problems through a controlled memory mechanism.
+
+3. Main Components of LSTM
+- Cell State (C_t): The long-term memory that carries information through the sequence.
+- Hidden State (h_t): The information passed to the next time step and often used to produce the output.
+- Gates: Learnable controls that regulate information flow.
+
+4. Three Main Gates
+
+A. Forget Gate
+Decides which information from the previous cell state should be kept or removed.
+f_t = sigmoid(W_f * [h_(t-1), x_t] + b_f)
+
+Values close to 0 mean forget; values close to 1 mean retain.
+
+B. Input Gate
+Decides which new information should be added to the cell state.
+
+i_t = sigmoid(W_i * [h_(t-1), x_t] + b_i)
+C_candidate = tanh(W_c * [h_(t-1), x_t] + b_c)
+
+The cell state is then updated:
+
+C_t = f_t * C_(t-1) + i_t * C_candidate
+
+C. Output Gate
+Decides which information from the updated cell state becomes the current hidden state.
+
+o_t = sigmoid(W_o * [h_(t-1), x_t] + b_o)
+h_t = o_t * tanh(C_t)
+
+Note: The multiplication symbols in these equations represent element-wise multiplication where appropriate.
+
+5. How LSTM Works
+1. The forget gate decides what old information to remove.
+2. The input gate selects useful new information.
+3. The cell state is updated using retained and new information.
+4. The output gate selects what information to expose as the hidden state.
+5. The updated cell and hidden states are passed to the next time step.
+
+6. Applications
+- Natural Language Processing: Language modeling, translation and text summarization.
+- Speech Recognition: Converting speech into text.
+- Time-Series Forecasting: Predicting weather, energy usage or financial trends.
+- Anomaly Detection: Identifying unusual patterns in sequential data.
+- Video Analysis: Recognizing activities and motion over time.
+
+7. LSTM vs Traditional RNN
+- RNN uses a hidden state to carry information across steps.
+- LSTM uses both a hidden state and a cell state.
+- LSTM has gates that control what to forget, store and output.
+- LSTM is generally better at learning long-term dependencies, though it is more complex and computationally expensive.
+
+KEY TAKEAWAY
+LSTM improves on a basic RNN by using a cell state and three gates: forget, input and output. These gates control the flow of information, helping the network learn patterns across longer sequences.

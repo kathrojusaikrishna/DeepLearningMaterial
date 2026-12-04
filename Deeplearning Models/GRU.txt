@@ -1,0 +1,66 @@
+1. What is GRU?
+A Gated Recurrent Unit (GRU) is a type of Recurrent Neural Network (RNN) designed for sequential data. It uses two gates to control information flow, helping it learn long-term dependencies with a simpler architecture than an LSTM.
+
+GRUs were introduced by Cho and colleagues in 2014. They are used in NLP, speech processing and time-series forecasting.
+
+2. Main Components
+A GRU has two main gates:
+
+- Update Gate (z_t): Controls how much of the previous hidden state is retained and how much new candidate information is used.
+- Reset Gate (r_t): Controls how much of the previous hidden state is considered when creating new candidate information.
+
+Unlike an LSTM, a GRU does not maintain a separate cell state. It uses a hidden state to carry information.
+
+3. GRU Equations
+
+A. Reset Gate
+r_t = sigmoid(W_r * [h_(t-1), x_t] + b_r)
+
+Controls how much past information is used to calculate the candidate hidden state.
+
+B. Update Gate
+z_t = sigmoid(W_z * [h_(t-1), x_t] + b_z)
+
+Controls the balance between the previous hidden state and the new candidate state.
+
+C. Candidate Hidden State
+h_candidate = tanh(W_h * [r_t * h_(t-1), x_t] + b_h)
+
+Creates potential new information using the current input and reset-filtered previous state.
+
+D. New Hidden State
+h_t = (1 - z_t) * h_(t-1) + z_t * h_candidate
+
+Combines the previous hidden state and candidate hidden state according to the update gate.
+
+Note: * represents element-wise multiplication where appropriate; [a, b] represents concatenation.
+
+4. How GRU Works
+1. The reset gate decides how much past information to use.
+2. The candidate hidden state is calculated.
+3. The update gate decides how much old and new information to combine.
+4. The new hidden state is passed to the next time step.
+
+5. Handling Vanishing Gradients
+GRU gates help preserve useful information and gradient flow across time steps. This makes GRUs better than basic RNNs at learning long-term dependencies, although they do not eliminate every training difficulty.
+
+6. GRU vs LSTM
+
+Feature             GRU                         LSTM
+Gates               Update and Reset            Input, Forget and Output
+Cell State          No separate cell state      Separate cell state
+Hidden State        Yes                         Yes
+Complexity          Simpler                     More complex
+Training Speed      Often faster                Often slower
+Performance         Strong on many tasks        Strong on many tasks
+
+GRUs often use fewer parameters and less computation than comparable LSTMs. The better choice depends on the dataset and task.
+
+7. Applications
+- Natural Language Processing: Text classification and language modeling.
+- Speech Processing: Speech recognition.
+- Time-Series Forecasting: Predicting future values from historical data.
+- Sequence Modeling: Learning patterns in ordered data.
+
+KEY TAKEAWAY
+GRU is a simplified RNN architecture that uses an update gate and a reset gate. It has no separate cell state and can learn long-term dependencies with fewer parameters than a comparable LSTM.

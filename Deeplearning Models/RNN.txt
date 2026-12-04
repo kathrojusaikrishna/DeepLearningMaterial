@@ -1,0 +1,82 @@
+RECURRENT NEURAL NETWORKS (RNNs)
+
+1. What is an RNN?
+A Recurrent Neural Network (RNN) is a neural network designed for sequential data, such as text, speech and time series. It maintains a hidden state that carries information from previous time steps, allowing it to use context when processing the current input.
+
+Example: When predicting the next word in a sentence, an RNN uses earlier words as well as the current word.
+
+2. Key Components
+- Recurrent Unit: Processes the current input together with information from the previous hidden state.
+- Hidden State: Acts as the network's memory, summarizing information from earlier time steps.
+- RNN Unfolding (Unrolling): Represents the recurrent network as a sequence of repeated steps, one for each time step. The same weights are shared across these steps.
+
+3. RNN Architecture
+
+At each time step, the hidden state is updated using the current input and previous hidden state:
+
+h_t = tanh(W_xh * x_t + W_hh * h_(t-1) + b_h)
+
+The output is calculated from the hidden state:
+
+y_t = activation(W_hy * h_t + b_y)
+
+Where:
+- x_t: Input at the current time step.
+- h_t: Current hidden state.
+- h_(t-1): Previous hidden state.
+- W_xh and W_hh: Input and recurrent weight matrices.
+- W_hy: Output weight matrix.
+- b_h and b_y: Bias terms.
+- tanh: Common activation function for the hidden state.
+
+4. How an RNN Works
+1. Receives the input at the current time step.
+2. Combines it with the previous hidden state.
+3. Calculates a new hidden state containing updated sequence information.
+4. Produces an output when required.
+5. Repeats the process for the next time step.
+
+5. Backpropagation Through Time (BPTT)
+RNNs are trained using Backpropagation Through Time (BPTT). The network is unrolled across the sequence, and gradients are propagated backward through the time steps.
+
+Main steps:
+- Run the sequence through the RNN.
+- Calculate the loss from its predictions.
+- Propagate gradients backward through the unrolled time steps.
+- Update shared weights using an optimizer such as SGD or Adam.
+
+A challenge is the vanishing gradient problem: gradients can become very small over long sequences, making it difficult for a basic RNN to learn long-term dependencies. Exploding gradients can also occur.
+
+6. Types of RNN Input-Output Architectures
+- One-to-One: One input produces one output. This is the standard architecture for non-sequential tasks.
+- One-to-Many: One input produces a sequence of outputs. Example: generating an image caption.
+- Many-to-One: A sequence of inputs produces one output. Example: sentiment classification.
+- Many-to-Many: A sequence of inputs produces a sequence of outputs. Example: language translation.
+
+7. Important RNN Variants
+- Vanilla RNN: Basic recurrent network; works best with shorter dependencies.
+- Bidirectional RNN: Processes a sequence in both forward and backward directions to use past and future context.
+- LSTM (Long Short-Term Memory): Uses input, forget and output gates to manage information and learn longer-term dependencies.
+- GRU (Gated Recurrent Unit): A simpler gated architecture that uses update and reset gates and can be computationally more efficient than an LSTM.
+
+8. RNN vs FNN
+
+FNN:
+- Information moves from input to output.
+- Does not maintain a hidden state across sequence steps.
+- Suitable for independent data and many standard prediction tasks.
+
+RNN:
+- Uses recurrent connections and hidden states.
+- Carries information from earlier time steps.
+- Suitable for sequential data such as text, speech and time series.
+
+9. Applications
+- Natural Language Processing (NLP): Text processing and language modeling.
+- Speech Recognition: Processing audio sequences.
+- Time-Series Forecasting: Predicting future values from historical data.
+- Sentiment Analysis: Classifying the meaning or sentiment of text.
+- Machine Translation: Mapping a sequence in one language to another.
+
+KEY TAKEAWAY
+RNNs are designed for sequential data. Their hidden state carries information across time steps, while BPTT trains the shared weights. LSTMs and GRUs help address the difficulty of learning long-term dependencies.
